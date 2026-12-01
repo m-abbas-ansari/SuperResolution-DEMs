@@ -41,7 +41,7 @@ class DemDataset(Dataset):
         k = self.kernels[np.random.randint(0, len(self.kernels))]
         dem = self.dems[idx]
         HR = self.RandomCrop(dem, self.crop_size).astype(np.float32)
-        lr_shape = (HR.shape[0] // self.ratio, HR.shape[1] // self.ratio)
+        lr_shape = (int(HR.shape[0] * self.ratio), int(HR.shape[1] * self.ratio))
         LR = numeric_kernel(HR, k, [self.ratio,self.ratio], lr_shape).astype(np.float32) 
 
         if self.transform:
