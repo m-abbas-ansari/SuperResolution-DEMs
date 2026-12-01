@@ -1,3 +1,4 @@
+import torch
 from ignite.metrics import PSNR,SSIM
 from ignite.engine import Engine
 # from imresize import numeric_kernel
